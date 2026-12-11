@@ -2458,6 +2458,87 @@ pub(crate) fn frame_thread() {
     }
 }
 
+// MMCSS boost for the relay and the lander, ported from Vodka v0.5.5
+// (github.com/skuza-oss/vodka, GPL-3.0-or-later, `crates/larp-gpu/src/host.rs`).
+
+type AvSetMmThreadCharacteristicsWFn = unsafe extern "system" fn(*const u16, *mut u32) -> *mut std::ffi::c_void;
+type AvRevertMmThreadCharacteristicsFn = unsafe extern "system" fn(*mut std::ffi::c_void) -> i32;
+
+struct AvrtFns {
+    set: AvSetMmThreadCharacteristicsWFn,
+    revert: AvRevertMmThreadCharacteristicsFn,
+}
+
+/// `avrt.dll`'s MMCSS entry points, resolved at run time so that `avrt.dll`
+/// never becomes a static import.
+fn avrt_fns() -> Option<&'static AvrtFns> {
+    static FNS: OnceLock<Option<AvrtFns>> = OnceLock::new();
+    FNS.get_or_init(|| {
+        use windows::Win32::System::LibraryLoader::{GetProcAddress, LoadLibraryW};
+        use windows::core::s;
+        // SAFETY: `avrt.dll` stays loaded for the process's lifetime; both
+        // signatures match Win32's `AvSetMmThreadCharacteristicsW` and
+        // `AvRevertMmThreadCharacteristics`.
+        unsafe {
+            let module = LoadLibraryW(w!("avrt.dll")).ok()?;
+            let set = GetProcAddress(module, s!("AvSetMmThreadCharacteristicsW"))?;
+            let revert = GetProcAddress(module, s!("AvRevertMmThreadCharacteristics"))?;
+            Some(AvrtFns {
+                set: std::mem::transmute::<_, AvSetMmThreadCharacteristicsWFn>(set),
+                revert: std::mem::transmute::<_, AvRevertMmThreadCharacteristicsFn>(revert),
+            })
+        }
+    })
+    .as_ref()
+}
+
+/// Reverts the thread's MMCSS `"Games"` registration when dropped.
+#[must_use]
+struct MmcssGuard {
+    task_handle: Option<*mut std::ffi::c_void>,
+}
+
+impl Drop for MmcssGuard {
+    fn drop(&mut self) {
+        if let (Some(handle), Some(fns)) = (self.task_handle.take(), avrt_fns()) {
+            // SAFETY: `handle` came from `AvSetMmThreadCharacteristicsW` on this thread.
+            unsafe {
+                let _ = (fns.revert)(handle);
+            }
+        }
+    }
+}
+
+/// Raises the calling thread (the relay or the lander): MMCSS `"Games"` on
+/// CPUs with more than 12 hardware threads (or `LARP_MMCSS_RELAY=1`), else
+/// `THREAD_PRIORITY_ABOVE_NORMAL`, which avoids MMCSS real-time priority
+/// inversion on 6-core CPUs. `LARP_MMCSS_RELAY=0` keeps above-normal only.
+fn boost_mmcss_games() -> MmcssGuard {
+    static USE_MMCSS: OnceLock<bool> = OnceLock::new();
+    let use_mmcss = *USE_MMCSS.get_or_init(|| match std::env::var("LARP_MMCSS_RELAY").ok().as_deref().map(str::trim) {
+        Some("1" | "on" | "true" | "ON" | "TRUE") => true,
+        Some("0" | "off" | "false" | "OFF" | "FALSE") => false,
+        _ => std::thread::available_parallelism().map_or(8, |n| n.get()) > 12,
+    });
+    use windows::Win32::System::Threading::{GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_ABOVE_NORMAL};
+    if use_mmcss
+        && !on_wine()
+        && let Some(fns) = avrt_fns()
+    {
+        let mut task_index = 0u32;
+        // SAFETY: `w!("Games")` is null-terminated UTF-16 and `task_index` is valid.
+        let handle = unsafe { (fns.set)(w!("Games").as_ptr(), &mut task_index) };
+        if !handle.is_null() {
+            return MmcssGuard { task_handle: Some(handle) };
+        }
+    }
+    // SAFETY: a pseudo-handle to the current thread.
+    unsafe {
+        let _ = SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
+    }
+    MmcssGuard { task_handle: None }
+}
+
 /// Ends the run on a host GPU failure: what failed, the removal reason and
 /// the debug layer's first error, if any (`LARP_D3D12_DEBUG=1` names
 /// the command, on a D3D12 that has the layer).
@@ -7226,6 +7307,7 @@ static LAND_STATS: [std::sync::atomic::AtomicU64; 2] = [const { std::sync::atomi
 /// process ends it.
 fn lander() {
     frame_thread();
+    let _mmcss = boost_mmcss_games();
     loop {
         let landed = {
             let mut line = line();
@@ -7336,6 +7418,7 @@ struct RelayFetch {
 /// [`late_helper`].
 fn relay_worker() {
     frame_thread();
+    let _mmcss = boost_mmcss_games();
     let Some(host) = host() else {
         return;
     };
