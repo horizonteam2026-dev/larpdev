@@ -1,4 +1,4 @@
-﻿[
+[
     {
         "name":  "geometry-whole-14g",
         "branch":  "perf/geometry-whole-14g",
@@ -54,5 +54,13 @@
         "sha256":  "D92E8A069D17A4ACA69BD55CA6CD64E6D355CCCBEA0E3C465E61FEBE0B81E9B8",
         "size":  18782720,
         "build_s":  107.9
+    },
+    {
+        "name":  "mmcss-relay",
+        "branch":  "perf/mmcss-relay",
+        "commit":  "d06b0e0a",
+        "sha256":  "9D6D1AA99B6084162813A4C43DB5E4095DFF2A88328AFA59800D60A33890FBB5",
+        "size":  18790400,
+        "build_s":  77
     }
 ]

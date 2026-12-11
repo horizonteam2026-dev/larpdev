@@ -38,7 +38,9 @@ $streamText = if ($stream) { $stream.Trim() } else { '(not found)' }
 Check 'stream budget default' ($stream -match '=\s*default\s*$') $streamText
 
 $patches = Get-ChildItem (Join-Path $bench 'bin\patches') -Filter '*.exe' -ErrorAction SilentlyContinue
-Check 'patch binaries' ($patches.Count -eq 7) "$($patches.Count) exe"
+$manifestItems = Get-Content (Join-Path $bench 'bin\patches\manifest.json') -Raw -ErrorAction SilentlyContinue | ConvertFrom-Json
+$expectedPatches = if ($manifestItems) { $manifestItems.Count } else { 0 }
+Check 'patch binaries' ($expectedPatches -gt 0 -and $patches.Count -eq $expectedPatches) "$($patches.Count) exe, manifest $expectedPatches"
 
 # A staged patch is only usable if it matches its published hash and really
 # embeds the branch commit: a mistyped copy would make Phase 2 measure the

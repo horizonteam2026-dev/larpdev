@@ -20,7 +20,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File bench\check-prereqs.ps1
 ```
 
 Tất cả dòng phải là `OK`. Nếu có `FAIL`, gửi nguyên output cho mình; đừng chạy
-tiếp. Script này kiểm tra cả hash và commit nhúng trong 7 file patch.
+tiếp. Script này kiểm tra cả hash và commit nhúng trong 8 file patch.
 
 ## 1. Tạo save BENCH-CITY (một lần)
 
@@ -68,7 +68,7 @@ Không cần ngồi canh, nhưng đừng mở game/tool khác trong lúc chạy.
 
 Gửi lại: output cuối cùng và `bench\runs\phase1-*\summary.md`.
 
-## 4. Phase 2: screening 7 patch (khoảng 85 phút)
+## 4. Phase 2: screening 8 patch (khoảng 100 phút)
 
 Chỉ chạy sau khi Phase 1 xong và mình đã xác nhận baseline.
 

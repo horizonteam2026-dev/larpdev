@@ -86,6 +86,7 @@ FPS is always base/title FPS.
 | Coalesce small fed-heap writes before upload staging | high | pending |
 | Mark read-only layer root SRVs static for the driver's descriptor cache | low | pending |
 | Batch small packed linear texture rows on upload | low | pending |
+| MMCSS "Games" boost for relay + lander threads (ported from [Vodka](https://github.com/skuza-oss/vodka) v0.5.5, GPL-3.0) | low | pending |
 
 ## Caveats
 
