@@ -1,0 +1,13 @@
+# Verification run only: clear menus, then slow camera pan.
+# Pad slot 0 is driven directly by larp; the window does not need focus.
+15s press A 300
+20s press A 300
+25s press A 300
+30s press A 300
+35s press A 300
+40s press A 300
+50s stick r 0.8 0.0
+60s stick r 0.0 0.8
+70s stick r -0.8 0.0
+80s stick r 0.0 -0.8
+90s stick r 0.0 0.0

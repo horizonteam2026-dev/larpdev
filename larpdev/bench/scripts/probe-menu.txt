@@ -1,0 +1,24 @@
+# Probe: open Menyoo with RB + D-Pad Down, then walk the main menu.
+85s down RIGHT_SHOULDER
+85.1s press DOWN 300
+86s up RIGHT_SHOULDER
+90s press DOWN
+92s press DOWN
+94s press DOWN
+96s press DOWN
+98s press DOWN
+100s press DOWN
+102s press DOWN
+104s press DOWN
+106s press DOWN
+108s press DOWN
+110s press DOWN
+112s press DOWN
+114s press DOWN
+116s press DOWN
+118s press DOWN
+120s press DOWN
+122s press DOWN
+124s press DOWN
+126s press DOWN
+128s press DOWN

@@ -1,3 +1,21 @@
+> **LARPDEV** is an unofficial, GPL-3.0 performance fork of
+> [LarpCity](https://github.com/larpcity/larp). It keeps the upstream
+> compatibility layer and adds a small set of measured city-scene
+> optimizations.
+>
+> - Source and releases: <https://github.com/horizonteam2026-dev/larpdev>
+> - Community: <https://discord.gg/jgTGWB9DBU>
+> - License: GPL-3.0 (see `LICENSE`)
+>
+> This repository contains **only** the open-source compatibility layer. It
+> contains no game files, game assets, saves, shader dumps, proprietary
+> upscaler DLLs, or SDKs. You must supply your own legally obtained title
+> files and the proprietary runtime components that the upstream project
+> expects.
+>
+> LARPDEV is not affiliated with LarpCity, Microsoft, NVIDIA, AMD, or any game
+> publisher. All trademarks belong to their respective owners.
+
 # LarpCity (`larp`)
 
 [![CI](https://github.com/larpcity/larp/actions/workflows/ci.yml/badge.svg)](https://github.com/larpcity/larp/actions/workflows/ci.yml)

@@ -2,11 +2,11 @@ name: CI
 
 on:
   push:
-    branches: [main, amd-test, linux-test]
+    branches: [larpdev]
   pull_request:
-    branches: [main, amd-test, linux-test]
+    branches: [larpdev]
   merge_group:
-    branches: [main]
+    branches: [larpdev]
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}

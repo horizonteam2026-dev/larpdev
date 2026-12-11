@@ -1,0 +1,58 @@
+﻿[
+    {
+        "name":  "geometry-whole-14g",
+        "branch":  "perf/geometry-whole-14g",
+        "commit":  "8d87b97d",
+        "sha256":  "FC4C42EC04B0DF21CFAD14E3AB4194205781F4E95AB9EE17A06A1D99C83DC838",
+        "size":  18774016,
+        "build_s":  86.3
+    },
+    {
+        "name":  "barrier-coalesce",
+        "branch":  "perf/barrier-coalesce",
+        "commit":  "61cd8538",
+        "sha256":  "D9A1C7D72D192225E0EBA0752FD72BCFE06E9262768E74EDC51C0F034DD29191",
+        "size":  18783744,
+        "build_s":  97.3
+    },
+    {
+        "name":  "allocator-affinity",
+        "branch":  "perf/allocator-affinity",
+        "commit":  "0fb1a9fc",
+        "sha256":  "05A1F795710EA3B037EA53F6C6507782676C9D6B9A3A82E87E8E057364C77957",
+        "size":  18790400,
+        "build_s":  97.6
+    },
+    {
+        "name":  "finals-eviction",
+        "branch":  "perf/finals-eviction",
+        "commit":  "0f4ba868",
+        "sha256":  "565813B4EED153BE3BAE3F6788C356206489DBE178854B48E69F4AF20AA43B33",
+        "size":  18793472,
+        "build_s":  95.2
+    },
+    {
+        "name":  "heapfeed-coalesce",
+        "branch":  "perf/heapfeed-coalesce",
+        "commit":  "9d304787",
+        "sha256":  "66DFB4D3ACFF1BABDC9BDFBD669C5A82B674C8F2FD16D118A2C7FBFCC15D86E2",
+        "size":  18789376,
+        "build_s":  95.7
+    },
+    {
+        "name":  "layer-srv-static",
+        "branch":  "perf/layer-srv-static",
+        "commit":  "bf9f31d4",
+        "sha256":  "B53778D179D2D1346658AA089374C5DF21ED4A1EB160A25BA53120D64EC2E59D",
+        "size":  18786816,
+        "build_s":  188.4
+    },
+    {
+        "name":  "texture-row-batch",
+        "branch":  "perf/texture-row-batch",
+        "commit":  "82bc5563",
+        "sha256":  "D92E8A069D17A4ACA69BD55CA6CD64E6D355CCCBEA0E3C465E61FEBE0B81E9B8",
+        "size":  18782720,
+        "build_s":  107.9
+    }
+]

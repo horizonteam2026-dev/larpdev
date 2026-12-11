@@ -1,0 +1,19 @@
+# LarpDev benchmark camera route: 90 s from t+100 s.
+# Assumes the game is already in the city (city save). Do not press A here:
+# A can enter vehicles or interact with the world and change the scene.
+#
+# Right-stick pan: eight 10 s legs, then a slow return to neutral. The same
+# route runs with frame generation on and off, so any pacing difference is the
+# build's, not the route's.
+
+100s stick r 0.8 0.0
+110s stick r 0.0 0.8
+120s stick r -0.8 0.0
+130s stick r 0.0 -0.8
+140s stick r 0.8 0.0
+150s stick r 0.0 0.8
+160s stick r -0.8 0.0
+170s stick r 0.0 -0.8
+180s stick r 0.4 0.0
+185s stick r 0.0 0.4
+190s stick r 0.0 0.0
